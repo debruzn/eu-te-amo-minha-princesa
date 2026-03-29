@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bruna ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle,#1a001f,#000);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+.container { padding:20px; }
+
+h1, h2 {
+  font-family: 'Great Vibes', cursive;
+  color:#c77dff;
+}
+
+button {
+  background:#7b2cbf;
+  border: none;
+  padding:12px 18px;
+  border-radius:10px;
+  color:white;
+  margin:8px;
+  font-size:15px;
+}
+
+.card {
+  background:#240046;
+  padding:20px;
+  border-radius:20px;
+  margin-top:20px;
+  box-shadow:0 0 20px rgba(155,89,182,0.7);
+  animation:zoom 0.5s;
+}
+
+.hidden { display:none; }
+
+@keyframes zoom {
+  from{transform:scale(0.8);opacity:0;} 
+  to{transform:scale(1);opacity:1;} 
+}
+
+.typing { border-right:2px solid #c77dff; white-space:nowrap; overflow:hidden; }
+
+.splash {
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:#0d0014;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:999;
+}
+
+.heart-fall {
+  position:fixed;
+  top:-10px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall { to{transform:translateY(110vh);} }
+
+.glow {
+  animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow:0 0 5px #9d4edd; }
+  to { text-shadow:0 0 20px #c77dff; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="splash" id="splash">
+  <h1 class="glow">Para Bruna, minha princesa 💜</h1>
+  <button onclick="entrar()">Entrar</button>
+</div>
+
+<div id="nomeGigante" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#0d0014;display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:60px;color:#c77dff;z-index:998;"></div>
+
+<div class="container">
+<h1 class="glow">Eu te amo, minha princesa 💜</h1>
+<p id="digitando" class="typing"></p>
+
+<button onclick="mostrar('contador')">Nosso tempo</button>
+<button onclick="mostrar('galeria')">Fotos</button>
+<button onclick="mostrar('linha')">Parte da história</button>
+<button onclick="mostrar('final')">Textinho</button>
+<button onclick="mostrarFinalSecreto()">💜 Mensagem final</button>
+
+<div id="galeria" class="card hidden">
+  <p>Primeira, uma das minhas favoritas e a ultima foto nossa, minha princesa 💜</p>
+  <img src="primeira.jfif"style="width: 300px; height: 170px;" alt="">
+  <img src="fav.jfif"style="width: 300px;height: 170px;">
+  <img src="ultima.jpeg" style="width: 300px;height: 170px;">
+</div>
+
+<div id="contador" class="card hidden">
+  <p>Espero que esse tempo nunca pare, e que a gente volte para isso aqui no futuro e veja o que os 304 dias se tornaram (espero que vc case comigo viu)</p>
+  <h2 id="tempo"></h2>
+</div>
+
+<div id="linha" class="card hidden">
+  <p>💖 29/05 Primeiro dia que conversamos, foi ai que conheci a pessoa em que quero levar para a minha vida inteira, a pessoa que eu mais amo!</p>
+  <p>😍 02/06 Vc me deu o primeiro beijinho, te falar que aqui eu tava nas nuvens já, fazia um tempo que eu pensava em vc o dia todo, desde a quinta que a gente começou a conversar. E se eu te parecia emocionado demaisss, imagine o quanto eu fiquei depois da próxima parte que vem agora KSAKASKASK </p>
+  <p>❤️ 05/06 Primeira vez que vc falou que me amava, não tenho nem palavras para descrever oque esse momento significou para mim na época, e cada vez que vc fala até hoje é uma sensação muito boa de que a mulher da minha vida me ama.</p>
+  <p>😍 11/06 Dia da festa junina, meu Deus... Simplesmente eu era a pessoa mais feliz do mundo esse dia, tudo que eu mais queria estava se realizando com a melhor pessoa que poderia acontecer. Chega a dar vontade de chorar escrevendo isso, vc não tem noção do quanto eu gosto desse dia, era algo que eu nunca tinha vivido, e foi o dia que a gente teve um "rolê de casal" só nós, e foi a melhor coisa para mim, vc nem tem ideia!</p>
+  <p>❤️ Aqui não é uma data especifica, mas sim os dias da gincana, eu estava tão mas tão apaixonado que eu não queria nem saber do meu time direito KKSAKASKAS só queria ficar com vc mais e mais.</p>
+  <p>✨ E não cabe aqui todos os momentos, se não eu faço vc ler um livro de coisas que eu lembro de nós juntos, mas saiba que todos os momentos com vc são os melhores para mim, e que eu jamais vou deixar de te amar!</p>
+</div>
+
+<div id="final" class="card hidden">
+  <h2 class="glow">Bruna, minha princesa...</h2>
+  <p id="mensagemFinal"></p>
+  <button onclick="explodir()">Clique aqui</button>
+</div>
+
+</div>
+
+<audio id="musica" loop>
+  <source src="Matheus & Kauan - Amor Sem Medida (Te Voy A Amar) - (320 Kbps).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function entrar(){ 
+  document.getElementById('splash').style.display='none';
+  tocarMusica();
+  mostrarNomeGigante();
+}
+
+function tocarMusica(){
+  const audio = document.getElementById('musica');
+  audio.volume = 0;
+  audio.play();
+
+  // fade-in real
+  let volume = 0;
+  const intervalo = setInterval(()=>{
+    volume += 0.05;
+    if(volume >= 1){
+      volume = 1;
+      clearInterval(intervalo);
+    }
+    audio.volume = volume;
+  },200,300);
+}
+
+
+function mostrar(id){
+  document.querySelectorAll('.card').forEach(e=>e.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+// nome gigante + vibração
+function vibrar(){
+  if(navigator.vibrate){ navigator.vibrate([200,100,200]); }
+}
+
+const nome = "Bruna 💜 Gustavo";
+let ni = 0;
+function mostrarNomeGigante(){
+  vibrar();
+  const el = document.getElementById('nomeGigante');
+  function escrever(){
+    if(ni < nome.length){
+      el.innerHTML += nome.charAt(ni);
+      ni++;
+      setTimeout(escrever,150);
+    } else {
+      setTimeout(()=>{ el.style.display='none'; },2000);
+    }
+  }
+  escrever();
+}
+
+// digitando topo
+const texto = "Eu fiz isso porque você é tudo pra mim, meu amor 💜";
+let i=0;
+function digitar(){
+  if(i<texto.length){
+    document.getElementById('digitando').innerHTML += texto.charAt(i);
+    i++;
+    setTimeout(digitar,40);
+  }
+}
+digitar();
+
+// contador
+const dataInicio = new Date("2025-05-29");
+function atualizarTempo(){
+  const agora = new Date();
+  const diff = agora - dataInicio;
+  const dias = Math.floor(diff/(1000*60*60*24));
+  const horas = Math.floor((diff/(1000*60*60))%24);
+  document.getElementById('tempo').innerText = dias+" dias e "+horas+" horas 💜";
+}
+setInterval(atualizarTempo,1000);
+
+// corações
+function criarCoracao(){
+  const heart=document.createElement('div');
+  heart.className='heart-fall';
+  heart.innerHTML='💜';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.animationDuration=(Math.random()*3+2)+'s';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+setInterval(criarCoracao,200);
+
+// mensagem final
+const finalTexto = "Amanhã tem mais textinho, então vou dedicar essa parte mais ao que eu vejo em vc como pessoa, além do que vejo como namorada. Vc é a melhor pessoa que eu já conheci na minha vida. Eu tenho muito orgulho de verdade mesmo de aprender cada dia mais com vc, e isso desde que a gente se conheceu e vai continuar sendo até se Deus quiser a minha vida toda. Estou orgulhoso demais de ver o quanto vc está se esforçando estudando, e vc sabe que eu sou o seu maior fã, sempre vou estar aqui para te apoiar em todos os seus sonhos e em tudo, espero te ver passando na faculdade para o ano que vem (mesmo que isso vai te deixar longe de mim no meio de semana dos próximos anos KSAKASKASK). Mas brincadeira a parte meu amor, eu queria dizer que para oque vc precisar eu vou ser a pessoa que vc pode contar, mesmo que vc não goste muito de ajuda ksakaska, vou continuar te amando para todo o sempre, vc é minha vida todinha, Eu te amo meu amor!";
+let j=0;
+function digitarFinal(){
+  if(j<finalTexto.length){
+    document.getElementById('mensagemFinal').innerHTML += finalTexto.charAt(j);
+    j++;
+    setTimeout(digitarFinal,50);
+  }
+}
+
+function explodir(){
+  for(let i=0;i<60;i++){ criarCoracao(); }
+  digitarFinal();
+}
+
+// FINAL SECRETO
+function mostrarFinalSecreto(){
+  const segredo = document.createElement('div');
+  segredo.style.position='fixed';
+  segredo.style.top='0';
+  segredo.style.left='0';
+  segredo.style.width='100%';
+  segredo.style.height='100%';
+  segredo.style.background='#000';
+  segredo.style.display='flex';
+  segredo.style.flexDirection='column';
+  segredo.style.alignItems='center';
+  segredo.style.justifyContent='center';
+  segredo.style.zIndex='1000';
+  segredo.innerHTML = `
+    <h1 style="font-family:'Great Vibes';color:#c77dff;">Bruna 💜</h1>
+    <p>Se você chegou até aqui, minha princesa...</p>
+    <p>Você é a melhor parte da minha vida, eu não imagino a minha vida sem vc. Obrigado por estar aqui comigo mesmo correndo riscos, vc é o amor da minha vida. Eu te amo infinitamente 💜</p>
+    <button onclick="this.parentElement.remove()">Fechar</button>
+  `;
+  document.body.appendChild(segredo);
+}
+
+</script>
+
+</body>
+</html>
